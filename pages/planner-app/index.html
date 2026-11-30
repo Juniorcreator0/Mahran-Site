@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مخطط أسبوع المدير | مهران الشيخ</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102A33;--teal:#0F766E;--teal-d:#0B5F58;--mint:#F4F7F6;--gold:#C59D5F;--ink:#2D3748;--muted:#5A6676;--line:#DDE6E1;--red:#C2410C;--green:#15803D;--blue:#2563EB;--amber:#0F766E;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--mint);color:var(--ink);line-height:1.7;font-size:14.5px;min-height:100vh}
+button,input,select,textarea{font-family:inherit;font-size:14px;color:inherit}
+a{color:inherit;text-decoration:none}
+.app{max-width:1280px;margin:auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px}
+.brand b{font-size:16px;display:block;line-height:1.2;color:var(--navy)}.brand small{color:var(--muted);font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 13px;cursor:pointer;font-weight:600;transition:.15s;white-space:nowrap;color:var(--navy)}
+.btn:hover{border-color:var(--teal);color:var(--teal)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.pri:hover{background:var(--teal-d);color:#fff}
+.btn.sm{padding:3px 9px;font-size:12.5px;border-radius:8px}
+.btn.icon{padding:4px 8px}
+input,select,textarea{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 11px;outline:none;width:100%;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.1)}
+textarea{resize:vertical;min-height:70px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:16px;padding-bottom:10px}
+.tab{background:none;border:0;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--muted);font-weight:600}
+.tab:hover{color:var(--navy)}
+.tab.on{background:var(--navy);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi small{color:var(--muted);display:block;font-size:12px}.kpi b{font-size:24px;color:var(--navy)}
+.kpi:first-child b{color:var(--teal)}
+.progress{height:8px;background:#E6EDEA;border-radius:6px;overflow:hidden;margin-top:6px}
+.progress i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.weekbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.weekbar h3{font-size:16px;color:var(--navy)}
+.board{display:grid;grid-template-columns:repeat(8,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px}
+.col{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;min-height:220px;display:flex;flex-direction:column;gap:8px}
+.col.today{border-color:var(--teal);box-shadow:0 0 0 2px rgba(15,118,110,.12)}
+.col.drop{background:#E8F3F1}
+.col-h{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13.5px;color:var(--navy)}
+.col-h small{color:var(--muted);font-weight:400;font-size:11.5px}
+.task{background:var(--mint);border:1px solid var(--line);border-right:4px solid var(--muted);border-radius:10px;padding:8px 9px;cursor:grab;font-size:13px}
+.task.p-high{border-right-color:var(--red)}.task.p-mid{border-right-color:var(--gold)}.task.p-low{border-right-color:var(--teal)}
+.task.done .t{text-decoration:line-through;color:var(--muted)}
+.task .t{font-weight:600;word-break:break-word;color:var(--navy)}
+.task .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:11px;color:var(--muted)}
+.tag{border:1px solid var(--line);border-radius:999px;padding:0 7px;font-size:11px;background:#fff}
+.tag.s-doing{color:var(--blue);border-color:#BFD3F7}.tag.s-done{color:var(--green);border-color:#BBE3C8}.tag.late{color:var(--red);border-color:#F3C9B5}
+.quick{display:flex;gap:4px}.quick input{padding:5px 8px;font-size:12.5px;background:var(--mint)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h4{font-size:15px;margin-bottom:4px;color:var(--navy)}
+.muted{color:var(--muted);font-size:12.5px}
+.empty{color:var(--muted);text-align:center;padding:30px;border:1px dashed #C8D6D0;border-radius:14px;background:#fff}
+ul.items{list-style:none;display:grid;gap:6px;margin-top:8px}
+ul.items li{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--mint);border-radius:8px;padding:5px 9px;font-size:13px}
+.sec{margin-top:10px;font-weight:700;font-size:13px;color:var(--teal)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+th{color:var(--muted);font-weight:700}
+.bars{display:grid;gap:8px}
+.bars div{display:grid;grid-template-columns:80px 1fr 46px;gap:8px;align-items:center;font-size:13px}
+dialog{margin:auto;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);padding:20px;width:min(520px,94vw);box-shadow:0 24px 60px rgba(16,42,51,.2)}
+dialog::backdrop{background:rgba(16,42,51,.45)}
+dialog h3{margin-bottom:12px;color:var(--navy)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fg .full{grid-column:1/-1}
+.fg label{display:grid;gap:4px;font-size:12.5px;color:var(--muted)}
+.dlg-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;display:none;z-index:99;max-width:90vw}
+.welcome{color:var(--muted);font-size:13px}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.fg{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#111;font-size:12px}header{border:0}header .row,.tabs,.weekbar .row,.noprint,#toast{display:none!important}.view{display:none!important}#v-report{display:block!important}.card,.kpi{background:#fff;border-color:#ccc;color:#111}th,td{border-color:#ddd}}
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2522125208275297');
+fbq('track','PageView');
+</script>
+<!-- End Meta Pixel -->
+</head>
+<body>
+<div class="app">
+<header>
+<a class="brand" href="/" target="_top">
+<span class="logo">م</span>
+<span><b>مخطط أسبوع المدير</b><small>أداة مجانية من مهران الشيخ</small></span>
+</a>
+<div class="row">
+<span class="welcome" id="welcome"></span>
+<select id="ws" style="width:auto" title="الشركة أو القسم"></select>
+<button class="btn sm" id="addWs">+ شركة/قسم</button>
+<button class="btn sm" id="notifBtn" title="تفعيل التنبيهات">🔔</button>
+<button class="btn sm" id="backupBtn" title="نسخة احتياطية">⬇ نسخة</button>
+<label class="btn sm" title="استرجاع نسخة">⬆ استرجاع<input type="file" id="restore" accept=".json" hidden></label>
+</div>
+</header>
+
+<div class="kpis">
+<div class="kpi"><small>نسبة إنجاز الأسبوع</small><b id="k-pct">0%</b><div class="progress"><i id="k-bar" style="width:0"></i></div></div>
+<div class="kpi"><small>مهام الأسبوع</small><b id="k-total">0</b></div>
+<div class="kpi"><small>متأخرة</small><b id="k-late">0</b></div>
+<div class="kpi"><small>اجتماعات الأسبوع</small><b id="k-meet">0</b></div>
+</div>
+
+<nav class="tabs">
+<button class="tab on" data-v="week">📅 الأسبوع</button>
+<button class="tab" data-v="meetings">🤝 الاجتماعات</button>
+<button class="tab" data-v="projects">📁 المشاريع</button>
+<button class="tab" data-v="ideas">💡 الأفكار</button>
+<button class="tab" data-v="report">📊 التقرير</button>
+</nav>
+
+<section class="view" id="v-week">
+<div class="weekbar">
+<h3 id="weekTitle"></h3>
+<div class="row">
+<button class="btn sm" id="prevW">→ الأسبوع اللي فات</button>
+<button class="btn sm" id="thisW">النهارده</button>
+<button class="btn sm" id="nextW">الأسبوع الجاي ←</button>
+<button class="btn pri sm" id="newTask">+ مهمة</button>
+</div>
+</div>
+<div class="board" id="board"></div>
+<p class="muted noprint" style="margin-top:8px">اسحب أي مهمة من "الصندوق" لأي يوم، أو بين الأيام. اضغط على المهمة عشان تعدّلها.</p>
+</section>
+
+<section class="view" id="v-meetings" hidden>
+<div class="weekbar"><h3>سجل الاجتماعات</h3><button class="btn pri sm" id="newMeet">+ اجتماع</button></div>
+<div class="grid" id="meetList"></div>
+</section>
+
+<section class="view" id="v-projects" hidden>
+<div class="weekbar"><h3>المشاريع</h3><button class="btn pri sm" id="newProj">+ مشروع</button></div>
+<div class="grid" id="projList"></div>
+</section>
+
+<section class="view" id="v-ideas" hidden>
+<div class="weekbar"><h3>بنك الأفكار</h3></div>
+<div class="card" style="margin-bottom:12px">
+<div class="row" style="flex-wrap:nowrap">
+<input id="ideaText" placeholder="اكتب الفكرة واضغط Enter...">
+<button class="btn pri" id="addIdea">إضافة</button>
+</div>
+</div>
+<div class="grid" id="ideaList"></div>
+</section>
+
+<section class="view" id="v-report" hidden>
+<div class="weekbar">
+<h3 id="repTitle"></h3>
+<div class="row">
+<button class="btn sm" onclick="window.print()">🖨 طباعة / PDF</button>
+<button class="btn sm" id="xlsBtn">📗 Excel</button>
+<label class="row muted"><input type="checkbox" id="allWs" style="width:auto"> كل الشركات/الأقسام</label>
+</div>
+</div>
+<div id="report"></div>
+</section>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+<div id="toast"></div>
+
+<script>
+/* ---------- تخزين ---------- */
+const KEY = 'mahran_planner_v1';
+let mem = null;
+function load(){ try{ const s = localStorage.getItem(KEY); if(s) return JSON.parse(s);}catch(e){} return mem; }
+function save(){ mem = DB; try{ localStorage.setItem(KEY, JSON.stringify(DB)); }catch(e){} }
+let DB = load() || { ws:[{id:'w1',name:'شركتي'}], cur:'w1', tasks:[], meetings:[], projects:[], ideas:[] };
+const uid = () => Math.random().toString(36).slice(2,10);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- تواريخ (الأسبوع يبدأ السبت) ---------- */
+const DAYS = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const iso = d => { const z = new Date(d); z.setMinutes(z.getMinutes()-z.getTimezoneOffset()); return z.toISOString().slice(0,10); };
+const todayISO = () => iso(new Date());
+function weekStart(d){ const x = new Date(d); x.setHours(0,0,0,0); const diff = (x.getDay()+1)%7; x.setDate(x.getDate()-diff); return x; }
+let wkStart = weekStart(new Date());
+const weekDates = () => [...Array(7)].map((_,i)=>{ const d=new Date(wkStart); d.setDate(d.getDate()+i); return iso(d); });
+const fmt = s => { if(!s) return ''; const d = new Date(s+'T00:00'); return d.getDate()+'/'+(d.getMonth()+1); };
+const P = {high:'عالية',mid:'متوسطة',low:'منخفضة'}, S = {todo:'لسه',doing:'شغال عليها',done:'خلصت'};
+
+/* ---------- عام ---------- */
+const $ = s => document.querySelector(s);
+function toast(m){ const t=$('#toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._t); t._t=setTimeout(()=>t.style.display='none',3200); }
+const inWs = x => x.ws === DB.cur;
+const isLate = t => t.status!=='done' && t.deadline && t.deadline < todayISO();
+
+try{ const u = JSON.parse(localStorage.getItem('mp_user')||'null'); if(u&&u.name) $('#welcome').textContent = 'أهلاً '+u.name.split(' ')[0]+' 👋'; }catch(e){}
+
+function renderWs(){
+$('#ws').innerHTML = DB.ws.map(w=>`<option value="${w.id}" ${w.id===DB.cur?'selected':''}>${esc(w.name)}</option>`).join('');
+}
+$('#ws').onchange = e => { DB.cur = e.target.value; save(); renderAll(); };
+$('#addWs').onclick = () => openDlg('شركة أو قسم جديد', [{k:'name',l:'الاسم',full:1}], {}, v => {
+if(!v.name) return; const w={id:uid(),name:v.name}; DB.ws.push(w); DB.cur=w.id; save(); renderWs(); renderAll();
+});
+
+/* ---------- نافذة تعديل عامة ---------- */
+function openDlg(title, fields, data, onSave, onDelete, extraHTML=''){
+const f = $('#dlgForm');
+f.innerHTML = `<h3>${title}</h3><div class="fg">` + fields.map(x=>{
+const val = esc(data[x.k] ?? x.def ?? '');
+let inp;
+if(x.t==='select') inp = `<select name="${x.k}">${x.o.map(([v,l])=>`<option value="${esc(v)}" ${String(data[x.k]??x.def??'')===String(v)?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
+else if(x.t==='area') inp = `<textarea name="${x.k}" placeholder="${x.ph||''}">${val}</textarea>`;
+else inp = `<input name="${x.k}" type="${x.t||'text'}" value="${val}">`;
+return `<label class="${x.full?'full':''}">${x.l}${inp}</label>`;
+}).join('') + `</div>${extraHTML}<div class="dlg-actions"><div>${onDelete?'<button class="btn" value="del" style="color:var(--red)">حذف</button>':''}</div><div class="row"><button class="btn" value="cancel">إلغاء</button><button class="btn pri" value="ok">حفظ</button></div></div>`;
+const dlg = $('#dlg'); dlg.showModal();
+setTimeout(()=>{ const i=f.querySelector('input,textarea'); i&&i.focus(); },30);
+dlg.onclose = () => {
+if(dlg.returnValue==='ok'){ const v=Object.fromEntries(new FormData(f).entries()); Object.keys(v).forEach(k=>v[k]=v[k].trim()); onSave(v); }
+else if(dlg.returnValue==='del' && onDelete && confirm('متأكد إنك عاوز تحذف؟')) onDelete();
+dlg.returnValue='';
+};
+}
+
+/* ---------- المهام ---------- */
+function taskFields(){
+const days = [['','الصندوق (من غير يوم)'], ...weekDates().map((d,i)=>[d, DAYS[(i+6)%7]+' '+fmt(d)])];
+return [
+{k:'title',l:'المهمة',full:1},
+{k:'date',l:'يوم التنفيذ',t:'date'},
+{k:'deadline',l:'الديدلاين',t:'date'},
+{k:'priority',l:'الأولوية',t:'select',o:Object.entries(P),def:'mid'},
+{k:'status',l:'الحالة',t:'select',o:Object.entries(S),def:'todo'},
+{k:'project',l:'المشروع',t:'select',o:[['','—'],...DB.projects.filter(inWs).map(p=>[p.id,p.name])]},
+{k:'remind',l:'تنبيه (وقت)',t:'datetime-local'},
+{k:'notes',l:'ملاحظات',t:'area',full:1}
+];
+}
+function editTask(t, preset={}){
+const isNew = !t; t = t || {id:uid(), ws:DB.cur, ...preset};
+openDlg(isNew?'مهمة جديدة':'تعديل مهمة', taskFields(), t, v=>{
+if(!v.title) return toast('اكتب اسم المهمة');
+Object.assign(t, v); if(t.remind!==preset.remind) t.notified=false;
+if(isNew) DB.tasks.push(t); save(); renderAll();
+}, isNew?null:()=>{ DB.tasks = DB.tasks.filter(x=>x!==t); save(); renderAll(); });
+}
+$('#newTask').onclick = () => editTask(null);
+
+function taskHTML(t){
+const proj = DB.projects.find(p=>p.id===t.project);
+return `<div class="task p-${t.priority||'mid'} ${t.status==='done'?'done':''}" draggable="true" data-id="${t.id}">
+<div class="row" style="flex-wrap:nowrap;align-items:flex-start;gap:6px">
+<input type="checkbox" data-chk="${t.id}" ${t.status==='done'?'checked':''} style="width:auto;margin-top:4px">
+<span class="t">${esc(t.title)}</span>
+</div>
+<div class="meta">
+${t.status==='doing'?'<span class="tag s-doing">شغال</span>':''}
+${t.deadline?`<span class="tag ${isLate(t)?'late':''}">⏰ ${fmt(t.deadline)}</span>`:''}
+${t.remind?'<span>🔔</span>':''}
+${proj?`<span class="tag">${esc(proj.name)}</span>`:''}
+</div></div>`;
+}
+
+function renderBoard(){
+const dates = weekDates(), today = todayISO();
+const ws = DB.tasks.filter(inWs);
+const cols = [{key:'', name:'📥 الصندوق', sub:'من غير يوم'}, ...dates.map((d,i)=>({key:d, name:DAYS[(i+6)%7], sub:fmt(d)}))];
+$('#board').innerHTML = cols.map(c=>{
+const list = ws.filter(t => (t.date||'')===c.key).sort((a,b)=>({high:0,mid:1,low:2}[a.priority]-{high:0,mid:1,low:2}[b.priority]) || (a.status==='done')-(b.status==='done'));
+return `<div class="col ${c.key===today?'today':''}" data-day="${c.key}">
+<div class="col-h"><span>${c.name}</span><small>${c.sub}</small></div>
+${list.map(taskHTML).join('')}
+<div class="quick noprint"><input placeholder="+ مهمة سريعة" data-quick="${c.key}"></div>
+</div>`;
+}).join('');
+const s = new Date(wkStart), e = new Date(wkStart); e.setDate(e.getDate()+6);
+$('#weekTitle').textContent = `أسبوع ${s.getDate()}/${s.getMonth()+1} – ${e.getDate()}/${e.getMonth()+1}/${e.getFullYear()}`;
+}
+$('#board').addEventListener('click', e=>{
+const chk = e.target.dataset.chk;
+if(chk){ const t=DB.tasks.find(x=>x.id===chk); t.status = e.target.checked?'done':'todo'; if(t.status==='done') t.doneAt=todayISO(); save(); renderAll(); return; }
+if(e.target.closest('input')) return;
+const el = e.target.closest('.task'); if(el) editTask(DB.tasks.find(x=>x.id===el.dataset.id));
+});
+$('#board').addEventListener('keydown', e=>{
+if(e.key!=='Enter' || e.target.dataset.quick===undefined) return;
+const v = e.target.value.trim(); if(!v) return;
+DB.tasks.push({id:uid(), ws:DB.cur, title:v, date:e.target.dataset.quick, priority:'mid', status:'todo'}); save(); renderAll();
+setTimeout(()=>{ const i=document.querySelector(`[data-quick="${e.target.dataset.quick}"]`); i&&i.focus(); },0);
+});
+let dragId=null;
+$('#board').addEventListener('dragstart', e=>{ const el=e.target.closest('.task'); if(el){ dragId=el.dataset.id; e.dataTransfer.effectAllowed='move'; }});
+$('#board').addEventListener('dragover', e=>{ const c=e.target.closest('.col'); if(c&&dragId){ e.preventDefault(); document.querySelectorAll('.col.drop').forEach(x=>x!==c&&x.classList.remove('drop')); c.classList.add('drop'); }});
+$('#board').addEventListener('drop', e=>{ const c=e.target.closest('.col'); if(c&&dragId){ e.preventDefault(); const t=DB.tasks.find(x=>x.id===dragId); t.date=c.dataset.day; dragId=null; save(); renderAll(); }});
+$('#board').addEventListener('dragend', ()=>{ dragId=null; document.querySelectorAll('.col.drop').forEach(x=>x.classList.remove('drop')); });
+$('#prevW').onclick=()=>{ wkStart.setDate(wkStart.getDate()-7); renderAll(); };
+$('#nextW').onclick=()=>{ wkStart.setDate(wkStart.getDate()+7); renderAll(); };
+$('#thisW').onclick=()=>{ wkStart=weekStart(new Date()); renderAll(); };
+
+/* ---------- الاجتماعات ---------- */
+const lines = s => (s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+function editMeet(m){
+const isNew=!m; m = m || {id:uid(), ws:DB.cur, date:todayISO(), converted:[]};
+openDlg(isNew?'اجتماع جديد':'تعديل اجتماع', [
+{k:'title',l:'عنوان الاجتماع',full:1},{k:'date',l:'التاريخ',t:'date'},{k:'people',l:'الحضور'},
+{k:'decisions',l:'القرارات (كل قرار في سطر)',t:'area',full:1},
+{k:'actions',l:'بنود العمل (كل بند في سطر)',t:'area',full:1,ph:'مثال: تجهيز عرض السعر — أحمد'}
+], m, v=>{ if(!v.title) return toast('اكتب عنوان الاجتماع'); Object.assign(m,v); if(isNew) DB.meetings.push(m); save(); renderAll(); },
+isNew?null:()=>{ DB.meetings=DB.meetings.filter(x=>x!==m); save(); renderAll(); });
+}
+$('#newMeet').onclick=()=>editMeet(null);
+function renderMeetings(){
+const list = DB.meetings.filter(inWs).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+$('#meetList').innerHTML = list.length ? list.map(m=>{
+const acts = lines(m.actions); m.converted = m.converted||[];
+return `<div class="card"><div class="row" style="justify-content:space-between"><h4>${esc(m.title)}</h4><button class="btn sm" data-em="${m.id}">تعديل</button></div>
+<div class="muted">${fmt(m.date)} ${m.people?'· '+esc(m.people):''}</div>
+${lines(m.decisions).length?`<div class="sec">القرارات</div><ul class="items">${lines(m.decisions).map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:''}
+${acts.length?`<div class="sec">بنود العمل</div><ul class="items">${acts.map((a,i)=>`<li><span>${esc(a)}</span>${m.converted.includes(a)?'<span class="tag s-done">✓ اتحولت مهمة</span>':`<button class="btn sm" data-conv="${m.id}" data-i="${i}">← مهمة</button>`}</li>`).join('')}</ul>`:''}
+</div>`;
+}).join('') : '<div class="empty">لسه مفيش اجتماعات. سجّل أول اجتماع وقراراته.</div>';
+}
+$('#meetList').addEventListener('click', e=>{
+const em=e.target.dataset.em; if(em) return editMeet(DB.meetings.find(x=>x.id===em));
+const cv=e.target.dataset.conv;
+if(cv){ const m=DB.meetings.find(x=>x.id===cv); const a=lines(m.actions)[+e.target.dataset.i];
+DB.tasks.push({id:uid(), ws:DB.cur, title:a, date:'', priority:'mid', status:'todo', notes:'من اجتماع: '+m.title});
+m.converted=[...(m.converted||[]),a]; save(); renderAll(); toast('اتضافت للصندوق في الأسبوع ✓'); }
+});
+
+/* ---------- المشاريع ---------- */
+function editProj(p){
+const isNew=!p; p = p || {id:uid(), ws:DB.cur, status:'active'};
+openDlg(isNew?'مشروع جديد':'تعديل مشروع', [
+{k:'name',l:'اسم المشروع',full:1},{k:'status',l:'الحالة',t:'select',o:[['active','شغال'],['hold','متوقف'],['done','خلص']]},
+{k:'due',l:'تاريخ التسليم',t:'date'},{k:'goal',l:'الهدف',t:'area',full:1}
+], p, v=>{ if(!v.name) return toast('اكتب اسم المشروع'); Object.assign(p,v); if(isNew) DB.projects.push(p); save(); renderAll(); },
+isNew?null:()=>{ DB.projects=DB.projects.filter(x=>x!==p); DB.tasks.forEach(t=>{ if(t.project===p.id) t.project=''; }); save(); renderAll(); });
+}
+$('#newProj').onclick=()=>editProj(null);
+function renderProjects(){
+const list = DB.projects.filter(inWs);
+const st={active:'شغال',hold:'متوقف',done:'خلص'};
+$('#projList').innerHTML = list.length ? list.map(p=>{
+const ts=DB.tasks.filter(t=>t.project===p.id), d=ts.filter(t=>t.status==='done').length, pct=ts.length?Math.round(d/ts.length*100):0;
+return `<div class="card"><div class="row" style="justify-content:space-between"><h4>${esc(p.name)}</h4><button class="btn sm" data-ep="${p.id}">تعديل</button></div>
+<div class="muted">${st[p.status]||''} ${p.due?'· تسليم '+fmt(p.due):''}</div>
+${p.goal?`<p style="margin-top:6px;font-size:13px">${esc(p.goal)}</p>`:''}
+<div class="muted" style="margin-top:8px">${d} من ${ts.length} مهمة · ${pct}%</div><div class="progress"><i style="width:${pct}%"></i></div>
+<button class="btn sm" style="margin-top:10px" data-pt="${p.id}">+ مهمة للمشروع</button></div>`;
+}).join('') : '<div class="empty">ضيف مشاريعك عشان تربط بيها المهام وتتابع نسبة الإنجاز.</div>';
+}
+$('#projList').addEventListener('click', e=>{
+if(e.target.dataset.ep) editProj(DB.projects.find(x=>x.id===e.target.dataset.ep));
+if(e.target.dataset.pt) editTask(null,{project:e.target.dataset.pt});
+});
+
+/* ---------- الأفكار ---------- */
+function addIdea(){ const v=$('#ideaText').value.trim(); if(!v) return; DB.ideas.unshift({id:uid(), ws:DB.cur, text:v, at:todayISO()}); $('#ideaText').value=''; save(); renderIdeas(); }
+$('#addIdea').onclick=addIdea; $('#ideaText').onkeydown=e=>{ if(e.key==='Enter') addIdea(); };
+function renderIdeas(){
+const list=DB.ideas.filter(inWs);
+$('#ideaList').innerHTML = list.length ? list.map(i=>`<div class="card"><p>${esc(i.text)}</p>
+<div class="row" style="justify-content:space-between;margin-top:8px"><span class="muted">${fmt(i.at)}</span>
+<span class="row"><button class="btn sm" data-it="${i.id}">← مهمة</button><button class="btn sm" data-id="${i.id}">حذف</button></span></div></div>`).join('')
+: '<div class="empty">أي فكرة تيجي في بالك اكتبها هنا قبل ما تضيع.</div>';
+}
+$('#ideaList').addEventListener('click', e=>{
+const it=e.target.dataset.it, del=e.target.dataset.id;
+if(it){ const i=DB.ideas.find(x=>x.id===it); DB.tasks.push({id:uid(),ws:DB.cur,title:i.text,date:'',priority:'mid',status:'todo'}); save(); renderAll(); toast('اتضافت للصندوق ✓'); }
+if(del){ DB.ideas=DB.ideas.filter(x=>x.id!==del); save(); renderIdeas(); }
+});
+
+/* ---------- التقرير ---------- */
+function weekTasks(all){ const ds=weekDates(); return DB.tasks.filter(t=>(all||inWs(t)) && ds.includes(t.date)); }
+function stats(list){ const d=list.filter(t=>t.status==='done').length; return {total:list.length, done:d, pct:list.length?Math.round(d/list.length*100):0, late:list.filter(isLate).length}; }
+function renderKpis(){
+const s=stats(weekTasks()); const ds=weekDates();
+$('#k-pct').textContent=s.pct+'%'; $('#k-bar').style.width=s.pct+'%'; $('#k-total').textContent=s.total;
+$('#k-late').textContent=DB.tasks.filter(t=>inWs(t)&&isLate(t)).length;
+$('#k-meet').textContent=DB.meetings.filter(m=>inWs(m)&&ds.includes(m.date)).length;
+}
+function renderReport(){
+const all=$('#allWs').checked, list=weekTasks(all), s=stats(list), ds=weekDates();
+const wsName = id => (DB.ws.find(w=>w.id===id)||{}).name||'';
+$('#repTitle').textContent = 'تقرير '+$('#weekTitle').textContent+(all?' — كل الشركات':' — '+wsName(DB.cur));
+const byDay = ds.map((d,i)=>{ const x=stats(list.filter(t=>t.date===d)); return `<div><span>${DAYS[(i+6)%7]}</span><div class="progress"><i style="width:${x.pct}%"></i></div><span>${x.done}/${x.total}</span></div>`; }).join('');
+const byPri = Object.entries(P).map(([k,l])=>{ const x=stats(list.filter(t=>t.priority===k)); return `<div><span>${l}</span><div class="progress"><i style="width:${x.pct}%"></i></div><span>${x.done}/${x.total}</span></div>`; }).join('');
+const byWs = all ? `<div class="card"><div class="sec">حسب الشركة/القسم</div><div class="bars">${DB.ws.map(w=>{ const x=stats(list.filter(t=>t.ws===w.id)); return `<div><span>${esc(w.name)}</span><div class="progress"><i style="width:${x.pct}%"></i></div><span>${x.pct}%</span></div>`; }).join('')}</div></div>` : '';
+const meets = DB.meetings.filter(m=>(all||inWs(m)) && ds.includes(m.date));
+$('#report').innerHTML = `
+<div class="kpis"><div class="kpi"><small>الإنجاز</small><b>${s.pct}%</b><div class="progress"><i style="width:${s.pct}%"></i></div></div>
+<div class="kpi"><small>خلصت</small><b>${s.done}</b></div><div class="kpi"><small>المتبقي</small><b>${s.total-s.done}</b></div><div class="kpi"><small>متأخرة</small><b>${s.late}</b></div></div>
+<div class="grid" style="margin-bottom:12px">
+<div class="card"><div class="sec">حسب اليوم</div><div class="bars">${byDay}</div></div>
+<div class="card"><div class="sec">حسب الأولوية</div><div class="bars">${byPri}</div></div>${byWs}
+</div>
+<div class="card" style="margin-bottom:12px"><div class="sec">تفاصيل المهام</div>
+${list.length?`<table id="repTable"><thead><tr><th>المهمة</th>${all?'<th>الشركة</th>':''}<th>اليوم</th><th>الأولوية</th><th>الحالة</th><th>الديدلاين</th></tr></thead><tbody>
+${list.map(t=>`<tr><td>${esc(t.title)}</td>${all?`<td>${esc(wsName(t.ws))}</td>`:''}<td>${fmt(t.date)}</td><td>${P[t.priority]||''}</td><td>${S[t.status]||''}${isLate(t)?' (متأخرة)':''}</td><td>${fmt(t.deadline)}</td></tr>`).join('')}
+</tbody></table>`:'<p class="muted">مفيش مهام متوزعة على أيام الأسبوع ده.</p>'}
+</div>
+${meets.length?`<div class="card"><div class="sec">اجتماعات الأسبوع</div><ul class="items">${meets.map(m=>`<li><span>${esc(m.title)}</span><span class="muted">${fmt(m.date)}</span></li>`).join('')}</ul></div>`:''}`;
+}
+$('#allWs').onchange=renderReport;
+$('#xlsBtn').onclick=()=>{
+const all=$('#allWs').checked, list=weekTasks(all), wsName=id=>(DB.ws.find(w=>w.id===id)||{}).name||'';
+const rows=[['المهمة','الشركة/القسم','اليوم','الأولوية','الحالة','الديدلاين','ملاحظات'],
+...list.map(t=>[t.title,wsName(t.ws),t.date||'',P[t.priority]||'',S[t.status]||'',t.deadline||'',t.notes||''])];
+const html=`<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body dir="rtl"><table border="1">${rows.map((r,i)=>'<tr>'+r.map(c=>`<${i?'td':'th'}>${esc(c)}</${i?'td':'th'}>`).join('')+'</tr>').join('')}</table></body></html>`;
+const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+html],{type:'application/vnd.ms-excel'}));
+a.download='تقرير-الأسبوع-'+weekDates()[0]+'.xls'; a.click();
+};
+
+/* ---------- نسخة احتياطية ---------- */
+$('#backupBtn').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(DB)],{type:'application/json'})); a.download='planner-backup-'+todayISO()+'.json'; a.click(); };
+$('#restore').onchange=e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(t=>{ try{ const d=JSON.parse(t); if(!d.ws||!d.tasks) throw 0; DB=d; save(); renderWs(); renderAll(); toast('تم الاسترجاع ✓'); }catch(x){ toast('الملف مش صالح'); } }); e.target.value=''; };
+
+/* ---------- التنبيهات ---------- */
+$('#notifBtn').onclick=async()=>{
+if(!('Notification' in window)) return toast('المتصفح ده مش بيدعم التنبيهات — هتظهر جوه الصفحة');
+const p=await Notification.requestPermission(); toast(p==='granted'?'التنبيهات اتفعّلت ✓':'التنبيهات هتظهر جوه الصفحة بس');
+};
+function checkReminders(){
+const now=new Date(); let changed=false;
+DB.tasks.forEach(t=>{
+if(t.remind && !t.notified && t.status!=='done' && new Date(t.remind)<=now){
+t.notified=true; changed=true; const msg='⏰ تذكير: '+t.title;
+try{ if(window.Notification && Notification.permission==='granted') new Notification('مخطط الأسبوع',{body:t.title}); }catch(e){}
+toast(msg);
+}
+});
+if(changed) save();
+}
+setInterval(checkReminders,30000);
+
+/* ---------- تبويبات ---------- */
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+document.querySelectorAll('.view').forEach(v=>v.hidden = v.id!=='v-'+b.dataset.v);
+if(b.dataset.v==='report') renderReport();
+});
+
+function renderAll(){ renderBoard(); renderMeetings(); renderProjects(); renderIdeas(); renderKpis(); if(!$('#v-report').hidden) renderReport(); }
+renderWs(); renderAll(); checkReminders();
+</script>
+</body>
+</html>
