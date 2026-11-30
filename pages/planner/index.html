@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مخطط أسبوع المدير — أداة مجانية | مهران الشيخ</title>
+<meta name="description" content="أداة مجانية من مهران الشيخ تنظّم أسبوعك كصاحب بيزنس: مهام، اجتماعات، مشاريع، أفكار وتقارير إنجاز جاهزة — من غير تسجيل حساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102A33;--teal:#0F766E;--teal-d:#0B5F58;--mint:#F4F7F6;--gold:#C59D5F;--ink:#2D3748;--muted:#5A6676;--line:#DDE6E1;--red:#C2410C;--green:#15803D;--blue:#2563EB;--amber:#0F766E;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:#fff;color:var(--ink);line-height:1.8}
+html,body{overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px max(20px,calc((100% - 1100px)/2))}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px}
+.brand b{display:block;font-size:16px;line-height:1.2;color:var(--navy);font-weight:700}
+.brand small{color:var(--muted);font-size:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:600;border-radius:999px;transition:.2s}
+.btn-amber{background:var(--teal);color:#fff;padding:10px 22px}
+.btn-amber:hover{background:var(--teal-d);transform:translateY(-1px)}
+.btn-ghost{border:1px solid rgba(255,255,255,.45);color:#fff;padding:10px 20px;background:transparent}
+.btn-ghost:hover{background:#fff;color:var(--navy)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:64px 0 48px}
+.crumb{color:var(--muted);font-size:13px;margin-bottom:14px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--teal);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.35;font-weight:700;margin:16px 0 14px;color:var(--navy)}
+h1 span{color:var(--teal)}
+.lead{color:var(--muted);font-size:17px;max-width:520px;margin-bottom:26px}
+.hero .btn-amber{padding:14px 28px;font-size:16px}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:13.5px}
+.trust span::before{content:"✓";color:var(--teal);margin-left:6px;font-weight:700}
+.mock{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 24px 60px rgba(16,42,51,.12)}
+.mock-top{display:flex;gap:6px;margin-bottom:14px}
+.mock-top i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.mock-top i:first-child{background:var(--teal)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.kpi{background:var(--mint);border:1px solid var(--line);border-radius:14px;padding:10px}
+.kpi small{color:var(--muted);font-size:11px;display:block}
+.kpi b{font-size:22px;color:var(--navy)}
+.kpi:first-child b{color:var(--teal)}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.day{background:var(--mint);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:120px}
+.day small{font-size:10.5px;color:var(--muted);display:block;margin-bottom:6px}
+.chip{height:9px;border-radius:5px;background:#cfdcd7;margin-bottom:6px}
+.chip.a{background:var(--teal)} .chip.c{background:var(--gold)}
+.bar{height:8px;border-radius:5px;background:var(--mint);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:72%;background:var(--teal)}
+.grid2{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:start;padding:30px 0 70px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:0 1px 3px rgba(16,42,51,.05)}
+.card h2{font-size:20px;margin-bottom:16px;color:var(--navy);font-weight:700}
+.feat{list-style:none;display:grid;gap:14px}
+.feat li{display:flex;gap:12px;align-items:flex-start;color:var(--ink);font-size:15px}
+.feat li::before{content:"";flex:0 0 22px;height:22px;margin-top:3px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/13px no-repeat}
+.steps{display:grid;gap:12px;counter-reset:s}
+.step{display:flex;align-items:center;gap:14px;font-weight:600;color:var(--navy)}
+.step::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:10px;background:var(--mint);border:1px solid var(--line);color:var(--teal);display:grid;place-items:center;font-weight:700;flex:0 0 34px}
+.side{display:grid;gap:20px}
+.card.wa{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--navy);border-color:var(--navy)}
+.wa p{color:#fff;font-size:15.5px;font-weight:600}
+.formcard{border-top:4px solid var(--teal)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.f{display:grid;gap:6px}
+.f.full{grid-column:1/-1}
+label{font-size:13.5px;font-weight:600;color:var(--navy)}
+label em{color:var(--muted);font-style:normal;font-weight:400}
+input,select{width:100%;font-family:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;outline:none;transition:.2s}
+input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235A6676' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center;background-size:16px;padding-left:36px}
+.phone{display:grid;grid-template-columns:1fr 130px;gap:8px}
+.phone input{direction:ltr;text-align:right}
+.phone select{direction:ltr}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+.err{color:var(--red);font-size:12.5px;min-height:0}
+form .btn-amber{grid-column:1/-1;padding:14px;font-size:16px;margin-top:6px}
+.note{grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px}
+footer{background:var(--navy);color:rgba(255,255,255,.75);padding:26px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:900px){.hero,.grid2{grid-template-columns:1fr}.hero{padding-top:40px;gap:34px}.formcard{order:-1}}
+@media (max-width:560px){nav .btn-amber{display:none}form{grid-template-columns:1fr}.days{grid-template-columns:repeat(3,1fr)} .day:nth-child(n+4){display:none}}
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2522125208275297');
+fbq('track','PageView');
+</script>
+<!-- End Meta Pixel -->
+</head>
+<body>
+
+<nav>
+<a class="brand" href="/" target="_top">
+<span class="logo">م</span>
+<span><b>مهران الشيخ</b><small>استشارات تسويق وميديا باينج</small></span>
+</a>
+<a class="btn btn-amber" href="#get">خد الأداة ببلاش</a>
+</nav>
+
+<main class="wrap">
+<section class="hero">
+<div>
+<div class="crumb">أدوات مجانية ← مخطط أسبوع المدير</div>
+<span class="badge">🎁 أداة مجانية · تشتغل من المتصفح</span>
+<h1>أسبوعك كله <span>في شاشة واحدة</span> بدل ما يكون في ١٠ أماكن</h1>
+<p class="lead">مخطط عملي لأصحاب البيزنس والمديرين: مهامك، اجتماعاتك، مشاريعك وأفكارك متقسمة على أيام الأسبوع، وتقرير إنجاز جاهز في آخر الأسبوع. من غير حساب ولا اشتراك، وبياناتك بتفضل على جهازك.</p>
+<a class="btn btn-amber" href="#get">افتح الأداة مجانًا ←</a>
+<div class="trust"><span>بدون تسجيل حساب</span><span>عربي بالكامل</span><span>تصدير PDF وExcel</span></div>
+</div>
+
+<div class="mock" aria-hidden="true">
+<div class="mock-top"><i></i><i></i><i></i></div>
+<div class="kpis">
+<div class="kpi"><small>نسبة الإنجاز</small><b>72%</b></div>
+<div class="kpi"><small>مهام الأسبوع</small><b>18</b></div>
+<div class="kpi"><small>اجتماعات</small><b>5</b></div>
+</div>
+<div class="days">
+<div class="day"><small>السبت</small><div class="chip a"></div><div class="chip"></div><div class="chip c"></div></div>
+<div class="day"><small>الأحد</small><div class="chip"></div><div class="chip a"></div></div>
+<div class="day"><small>الإثنين</small><div class="chip c"></div><div class="chip"></div><div class="chip"></div><div class="chip a"></div></div>
+<div class="day"><small>الثلاثاء</small><div class="chip a"></div><div class="chip c"></div></div>
+<div class="day"><small>الأربعاء</small><div class="chip"></div><div class="chip"></div></div>
+</div>
+<div class="bar"><i></i></div>
+</div>
+</section>
+
+<section class="grid2" id="get">
+<div class="side">
+<div class="card">
+<h2>هتاخد إيه في الأداة؟</h2>
+<ul class="feat">
+<li>صندوق مهام توزّعه على أيام الأسبوع، وكل مهمة ليها أولوية وحالة وديدلاين وتنبيه.</li>
+<li>سجل اجتماعات بالقرارات والمطلوب من كل حد، وأي بند تحوّله لمهمة بضغطة.</li>
+<li>مساحة للمشاريع ومساحة للأفكار عشان مفيش فكرة تضيع.</li>
+<li>تقرير أسبوعي بنسبة الإنجاز تطبعه أو تصدّره PDF وExcel — ولأكتر من شركة أو قسم.</li>
+</ul>
+</div>
+<div class="card">
+<h2>الموضوع في ٣ خطوات</h2>
+<div class="steps">
+<div class="step">اكتب اسمك ورقم الواتساب</div>
+<div class="step">الأداة هتفتح لك فورًا</div>
+<div class="step">رتّب أسبوعك من النهارده</div>
+</div>
+</div>
+<div class="card wa">
+<p>عاوز تتكلم معايا مباشرة؟</p>
+<a class="btn btn-ghost" id="waLink" target="_blank" rel="noopener">كلمني واتساب</a>
+</div>
+</div>
+
+<div class="card formcard">
+<h2>احصل على الأداة مجانًا</h2>
+<form id="leadForm" novalidate>
+<div class="f">
+<label for="name">الاسم</label>
+<input id="name" name="name" autocomplete="name" required>
+<div class="err" data-for="name"></div>
+</div>
+<div class="f">
+<label for="phone">رقم الموبايل (واتساب)</label>
+<div class="phone">
+<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" required>
+<select id="cc" name="cc" aria-label="كود الدولة">
+<option value="+20" selected>+20 مصر</option>
+<option value="+966">+966 السعودية</option>
+<option value="+971">+971 الإمارات</option>
+<option value="+965">+965 الكويت</option>
+<option value="+974">+974 قطر</option>
+<option value="+973">+973 البحرين</option>
+<option value="+968">+968 عُمان</option>
+<option value="+962">+962 الأردن</option>
+<option value="+964">+964 العراق</option>
+<option value="+961">+961 لبنان</option>
+<option value="+212">+212 المغرب</option>
+<option value="+213">+213 الجزائر</option>
+<option value="+216">+216 تونس</option>
+<option value="other">دولة أخرى</option>
+</select>
+</div>
+<div class="err" data-for="phone"></div>
+</div>
+<div class="f">
+<label for="email">الإيميل <em>(اختياري)</em></label>
+<input id="email" name="email" type="email" autocomplete="email" dir="ltr">
+<div class="err" data-for="email"></div>
+</div>
+<div class="f">
+<label for="role">إنت</label>
+<select id="role" name="role" required>
+<option value="">اختار</option>
+<option>صاحب شركة أو بيزنس</option>
+<option>مدير أو مسؤول قسم</option>
+<option>موظف</option>
+<option>فريلانسر</option>
+<option>طالب</option>
+</select>
+<div class="err" data-for="role"></div>
+</div>
+<div class="f">
+<label for="team">عدد الموظفين</label>
+<select id="team" name="team">
+<option value="">اختار</option>
+<option>مفيش</option><option>1–5</option><option>6–20</option><option>21–50</option><option>أكتر من 50</option>
+</select>
+</div>
+<div class="f">
+<label for="company">اسم الشركة <em>(اختياري)</em></label>
+<input id="company" name="company" autocomplete="organization">
+</div>
+<div class="f full">
+<label for="source">عرفتني منين؟</label>
+<select id="source" name="source">
+<option value="">اختار</option>
+<option>فيسبوك أو إنستجرام</option><option>تيك توك</option><option>يوتيوب</option><option>لينكد إن</option><option>جوجل</option><option>صديق أو معرفة</option><option>حاجة تانية</option>
+</select>
+</div>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn btn-amber" type="submit" id="submitBtn">افتح الأداة ←</button>
+<p class="note">🔒 بياناتك سرية ومش هتُستخدم غير للتواصل معاك.</p>
+</form>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© <span id="yr"></span> مهران الشيخ — جميع الحقوق محفوظة</span>
+<span>أداة مجانية</span>
+</div>
+</footer>
+
+<script>
+/* ===== الإعدادات — غيّر هنا بس ===== */
+const CONFIG = {
+// اللينك اللي العميل يروح له بعد التسجيل (حط لينك درايف لو حابب)
+REDIRECT_URL: "/pages/planner-app",
+// رقم الواتساب بالصيغة الدولية من غير + أو مسافات
+WHATSAPP: "201008774574",
+WHATSAPP_MSG: "أهلاً مهران، عاوز أتكلم معاك بخصوص البيزنس بتاعي.",
+// اختياري: رابط Google Apps Script أو Webhook لحفظ البيانات (سيبه فاضي لو مش محتاج)
+LEAD_ENDPOINT: "https://script.google.com/macros/s/AKfycbx8QJYke_KKXA_bQTQwr0RM917jICxuwhKx_a_OrrIuE6YzmArYmPB1SzLtGE9ix7-QKg/exec"
+};
+/* ==================================== */
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+document.getElementById('waLink').href = "https://wa.me/" + CONFIG.WHATSAPP + "?text=" + encodeURIComponent(CONFIG.WHATSAPP_MSG);
+
+const form = document.getElementById('leadForm');
+const setErr = (id, msg) => { const e = form.querySelector('.err[data-for="'+id+'"]'); if (e) e.textContent = msg || ''; };
+
+form.addEventListener('submit', async (ev) => {
+ev.preventDefault();
+const d = Object.fromEntries(new FormData(form).entries());
+if (d.website) return; // سبام
+let ok = true;
+['name','phone','email','role'].forEach(k => setErr(k,''));
+if (!d.name || d.name.trim().length < 2) { setErr('name','اكتب اسمك من فضلك'); ok = false; }
+const digits = (d.phone || '').replace(/\D/g,'');
+if (digits.length < 7) { setErr('phone','اكتب رقم صحيح'); ok = false; }
+if (d.email && !/^\S+@\S+\.\S+$/.test(d.email)) { setErr('email','الإيميل مش مظبوط'); ok = false; }
+if (!d.role) { setErr('role','اختار واحدة'); ok = false; }
+if (!ok) return;
+
+const btn = document.getElementById('submitBtn');
+btn.disabled = true; btn.textContent = 'ثانية واحدة...';
+
+const lead = { ...d, phone: (d.cc === 'other' ? '' : d.cc) + digits.replace(/^0+/, ''), page: location.href, ts: new Date().toISOString() };
+delete lead.website;
+
+try { if (window.fbq) fbq('track', 'Lead'); } catch (e) {}
+if (CONFIG.LEAD_ENDPOINT) {
+try {
+await fetch(CONFIG.LEAD_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(lead) });
+} catch (e) {}
+}
+try { localStorage.setItem('mp_user', JSON.stringify({ name: d.name.trim() })); } catch (e) {}
+(window.top||window).location.href = CONFIG.REDIRECT_URL;
+});
+</script>
+</body>
+</html>
